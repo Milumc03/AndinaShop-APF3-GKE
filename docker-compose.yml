@@ -1,0 +1,121 @@
+# Ejecución local multi-contenedor de AndinaShop.
+# Uso: docker compose up --build -d   ->   http://localhost:8080
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-cambiar-local}"
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api-catalogo:
+    build: ./services/api-catalogo
+    environment:
+      SERVICE_NAME: api-catalogo
+      DB_HOST: postgres
+      DB_USER: app
+      DB_PASSWORD: "${DB_PASSWORD:-cambiar-local}"
+      DB_NAME: catalogo
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api-carrito:
+    build: ./services/api-carrito
+    environment:
+      SERVICE_NAME: api-carrito
+      REDIS_HOST: redis
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api-pagos:
+    build: ./services/api-pagos
+    environment:
+      SERVICE_NAME: api-pagos
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  worker-notificaciones:
+    build: ./services/worker-notificaciones
+    environment:
+      SERVICE_NAME: worker-notificaciones
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api-ordenes:
+    build: ./services/api-ordenes
+    environment:
+      SERVICE_NAME: api-ordenes
+      DB_HOST: postgres
+      DB_USER: app
+      DB_PASSWORD: "${DB_PASSWORD:-cambiar-local}"
+      DB_NAME: ordenes
+      CARRITO_URL: "http://api-carrito:8080"
+      PAGOS_URL: "http://api-pagos:8080"
+      MESSAGING: http
+      NOTIF_URL: "http://worker-notificaciones:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api-carrito:
+        condition: service_healthy
+      api-pagos:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build: ./services/frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      api-catalogo:
+        condition: service_healthy
+      api-carrito:
+        condition: service_healthy
+      api-ordenes:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata: {}
