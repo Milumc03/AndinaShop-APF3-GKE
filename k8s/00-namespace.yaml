@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce
+  labels:
+    app.kubernetes.io/part-of: plataforma-ecommerce
+    pod-security.kubernetes.io/enforce: baseline

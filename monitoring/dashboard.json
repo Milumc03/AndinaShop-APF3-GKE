@@ -1,0 +1,128 @@
+{
+ "displayName": "ecommerce - APF3",
+ "gridLayout": {
+  "columns": "2",
+  "widgets": [
+   {
+    "title": "CPU por contenedor",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "timeSeriesFilter": {
+         "filter": "resource.type=\"k8s_container\" AND resource.labels.namespace_name=\"ecommerce\" AND metric.type=\"kubernetes.io/container/cpu/core_usage_time\"",
+         "aggregation": {
+          "alignmentPeriod": "60s",
+          "perSeriesAligner": "ALIGN_RATE"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Memoria por contenedor",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "timeSeriesFilter": {
+         "filter": "resource.type=\"k8s_container\" AND resource.labels.namespace_name=\"ecommerce\" AND metric.type=\"kubernetes.io/container/memory/used_bytes\"",
+         "aggregation": {
+          "alignmentPeriod": "60s",
+          "perSeriesAligner": "ALIGN_MEAN"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Red recibida por pod",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "timeSeriesFilter": {
+         "filter": "resource.type=\"k8s_pod\" AND resource.labels.namespace_name=\"ecommerce\" AND metric.type=\"kubernetes.io/pod/network/received_bytes_count\"",
+         "aggregation": {
+          "alignmentPeriod": "60s",
+          "perSeriesAligner": "ALIGN_RATE"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Latencia p95 por servicio",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "prometheusQuery": "histogram_quantile(0.95, sum by (le,app) (rate(http_request_duration_seconds_bucket{namespace=\"ecommerce\"}[5m])))"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Pedidos pagados por minuto",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "prometheusQuery": "sum(rate(pedidos_creados_total{namespace=\"ecommerce\"}[5m]))*60"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Errores 5xx por segundo",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "prometheusQuery": "sum by (app) (rate(http_requests_total{namespace=\"ecommerce\",status=~\"5..\"}[2m]))"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Notificaciones fallidas",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "prometheusQuery": "sum(rate(notificaciones_fallidas_total{namespace=\"ecommerce\"}[5m]))"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Mensajes sin confirmar",
+    "xyChart": {
+     "dataSets": [
+      {
+       "timeSeriesQuery": {
+        "timeSeriesFilter": {
+         "filter": "resource.type=\"pubsub_subscription\" AND metric.type=\"pubsub.googleapis.com/subscription/num_undelivered_messages\"",
+         "aggregation": {
+          "alignmentPeriod": "60s",
+          "perSeriesAligner": "ALIGN_MAX"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

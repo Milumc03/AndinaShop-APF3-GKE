@@ -1,0 +1,10 @@
+Verificación de la interfaz (jsdom contra los servicios reales en ejecución local, sin navegador gráfico)
+tarjetas: 24 | imágenes: 24 | primeras: Polo Pima Clásico, Casaca Denim Urbana, Jean Slim Azul
+filtro tecnología: 8
+búsqueda zapatillas: 1
+contador carrito: 3 | subtotal: S/ 439.70
+líneas en el carrito: 2
+tras restar uno, contador: 2
+modal visible: true | ¡Compra confirmada! | Orden ee2ca5cc-... Total S/ 379.80.
+carrito tras compra: 0 | errores JS: []
+Nota: falta la captura real en un navegador (la tomará el equipo con docker compose up).

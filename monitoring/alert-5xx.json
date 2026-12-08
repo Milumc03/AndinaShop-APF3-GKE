@@ -1,0 +1,20 @@
+{
+  "displayName": "ecommerce - Tasa de errores 5xx > 5%",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "5xx / total > 5% durante 2 min",
+      "conditionPrometheusQueryLanguage": {
+        "query": "sum(rate(http_requests_total{namespace=\"ecommerce\",status=~\"5..\"}[2m])) / sum(rate(http_requests_total{namespace=\"ecommerce\"}[2m])) > 0.05",
+        "duration": "120s",
+        "evaluationInterval": "30s",
+        "alertRule": "ecommerce-5xx"
+      }
+    }
+  ],
+  "notificationChannels": ["CHANNEL_ID"],
+  "documentation": {
+    "content": "La tasa de errores 5xx supera el 5%. Revisar kubectl get pods -n ecommerce y los logs de api-ordenes.",
+    "mimeType": "text/markdown"
+  }
+}

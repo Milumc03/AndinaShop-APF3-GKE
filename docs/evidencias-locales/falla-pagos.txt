@@ -1,0 +1,3 @@
+Escenario: api-pagos caído (manejo de errores de api-ordenes, ejecución local)
+HTTP 503 {"error":"pagos_no_disponible","ordenId":"0c0e252a-2104-4b05-a54d-c022fcb7a23f","estado":"RECHAZADA"}
+Tiempo hasta responder con 3 reintentos y backoff: .828047498 s

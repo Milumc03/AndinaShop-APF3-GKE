@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AndinaShop | Moda, hogar y tecnología con envío a todo el Perú</title>
+<meta name="description" content="Compra moda, hogar y tecnología en AndinaShop. Pagos seguros y envío desde Lima, Arequipa y Trujillo.">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="topbar">Envío gratis en compras desde S/ 199 · Pagos seguros · Cambios hasta 30 días</div>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="AndinaShop, inicio"><img src="/img/logo.svg" alt="" width="40" height="40"><span>Andina<b>Shop</b></span></a>
+    <form class="search" id="searchForm" role="search"><input id="q" type="search" placeholder="Busca zapatillas, audífonos, lámparas..." aria-label="Buscar productos"><button type="submit" aria-label="Buscar">Buscar</button></form>
+    <button class="cart-btn" id="openCart" aria-label="Abrir carrito"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span>Carrito</span><em id="cartCount">0</em></button>
+  </div>
+  <nav class="wrap nav" aria-label="Categorías"><button data-cat="" class="on">Todo</button><button data-cat="moda">Moda</button><button data-cat="hogar">Hogar</button><button data-cat="tecnologia">Tecnología</button><button data-cat="oferta">Ofertas</button></nav>
+</header>
+
+<section class="hero">
+  <img src="/img/hero.svg" alt="" class="hero-img">
+  <div class="wrap hero-in">
+    <span class="pill">CyberDay Andino</span>
+    <h1>Hasta <u>40% dscto.</u><br>en tu mejor compra del año</h1>
+    <p>Moda, hogar y tecnología con envío desde Lima, Arequipa y Trujillo.</p>
+    <a class="btn btn-light" href="#catalogo">Ver ofertas</a>
+  </div>
+</section>
+
+<section class="wrap benefits">
+  <div><b>Envío rápido</b><span>24 a 72 h en todo el país</span></div>
+  <div><b>Pago seguro</b><span>Conexión cifrada (HTTPS)</span></div>
+  <div><b>Cambios fáciles</b><span>30 días para devolver</span></div>
+  <div><b>Atención real</b><span>Lunes a sábado, 9 a 20 h</span></div>
+</section>
+
+<section class="wrap cats" aria-label="Compra por categoría">
+  <h2>Compra por categoría</h2>
+  <div class="cat-grid">
+    <button data-cat="moda"><img src="/img/cat-moda.svg" alt=""><span>Moda</span></button>
+    <button data-cat="hogar"><img src="/img/cat-hogar.svg" alt=""><span>Hogar</span></button>
+    <button data-cat="tecnologia"><img src="/img/cat-tecnologia.svg" alt=""><span>Tecnología</span></button>
+  </div>
+</section>
+
+<main class="wrap" id="catalogo">
+  <div class="list-head"><h2 id="listTitle">Todos los productos</h2><div><span id="resCount"></span>
+    <select id="sort" aria-label="Ordenar"><option value="">Ordenar por</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A-Z</option></select></div></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="empty" id="empty" hidden>No encontramos productos con ese criterio.</div>
+</main>
+
+<section class="wrap promo"><div><h3>Suscríbete y recibe S/ 20 en tu primera compra</h3><p>Ofertas y lanzamientos directo a tu correo.</p></div><form id="nl"><input type="email" required placeholder="tu@correo.com" aria-label="Correo"><button class="btn">Suscribirme</button></form></section>
+
+<footer class="footer"><div class="wrap foot-in">
+  <div><div class="brand light"><img src="/img/logo.svg" alt="" width="34" height="34"><span>Andina<b>Shop</b></span></div><p>Tienda en línea peruana de moda, hogar y tecnología. Proyecto académico, sin ventas reales.</p></div>
+  <div><h4>Ayuda</h4><a href="#">Seguimiento de pedido</a><a href="#">Cambios y devoluciones</a><a href="#">Métodos de pago</a></div>
+  <div><h4>Empresa</h4><a href="#">Sobre nosotros</a><a href="#">Tiendas y almacenes</a><a href="#">Términos y privacidad</a></div>
+  <div><h4>Almacenes</h4><span>Lima · Arequipa · Trujillo</span></div>
+</div><div class="copy">© 2026 AndinaShop · UTP · Servicios Cloud · Grupo 09</div></footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+  <div class="drawer-head"><h3>Tu carrito</h3><button id="closeCart" aria-label="Cerrar">&times;</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="row"><span>Subtotal</span><b id="subtotal">S/ 0.00</b></div>
+    <div class="row sm"><span>Envío</span><span id="envio">Gratis desde S/ 199</span></div>
+    <label class="mail">Correo para la confirmación<input id="email" type="email" placeholder="tu@correo.com"></label>
+    <button class="btn btn-full" id="checkout">Finalizar compra</button>
+    <p class="note" id="checkMsg" role="status"></p>
+  </div>
+</aside>
+<div class="modal" id="modal" hidden><div class="modal-box"><div class="ok">✓</div><h3 id="mTitle"></h3><p id="mText"></p><button class="btn" id="mClose">Seguir comprando</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>

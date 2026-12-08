@@ -1,0 +1,5 @@
+8080 health: {"status":"ok"}
+8081 health: {"status":"ok"}
+8082 health: {"status":"ok"}
+8083 health: {"status":"ok"}
+8084 health: {"status":"ok"}

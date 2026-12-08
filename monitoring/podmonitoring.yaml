@@ -1,0 +1,14 @@
+# Managed Service for Prometheus: recolecta /metrics de todos los servicios del namespace.
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: ecommerce-servicios
+  namespace: ecommerce
+spec:
+  selector:
+    matchExpressions:
+      - { key: app, operator: Exists }
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

@@ -1,0 +1,16 @@
+{
+  "displayName": "ecommerce - Latencia p95 > 300 ms",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "p95 api-ordenes > 0.3 s durante 5 min",
+      "conditionPrometheusQueryLanguage": {
+        "query": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{namespace=\"ecommerce\",app=\"api-ordenes\"}[5m]))) > 0.3",
+        "duration": "300s",
+        "evaluationInterval": "60s",
+        "alertRule": "ecommerce-latencia-p95"
+      }
+    }
+  ],
+  "notificationChannels": ["CHANNEL_ID"]
+}

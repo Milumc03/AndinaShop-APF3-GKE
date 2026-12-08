@@ -1,0 +1,23 @@
+# Configuración no sensible. Las credenciales NO van aquí (ver secrets.example.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: ecommerce
+data:
+  PROJECT_ID: "__PROJECT_ID__"                 # reemplazar
+  DB_HOST: "__DB_HOST__"             # lo completa scripts/deploy.sh
+  DB_PORT: "5432"
+  DB_NAME_CATALOGO: "catalogo"
+  DB_NAME_ORDENES: "ordenes"
+  REDIS_HOST: "__REDIS_HOST__"       # lo completa scripts/deploy.sh
+  REDIS_PORT: "6379"
+  PUBSUB_TOPIC: "pedido-creado"
+  PUBSUB_SUBSCRIPTION: "pedido-creado-notif"
+  CARRITO_URL: "http://api-carrito.ecommerce.svc.cluster.local:8080"
+  PAGOS_URL: "http://api-pagos.ecommerce.svc.cluster.local:8080"
+  HTTP_TIMEOUT_CARRITO_MS: "2000"
+  HTTP_TIMEOUT_PAGOS_MS: "5000"
+  HTTP_RETRIES_PAGOS: "3"
+  LOG_LEVEL: "info"
+  MESSAGING: "gcp"                          # gcp (Pub/Sub) | http (pruebas locales)

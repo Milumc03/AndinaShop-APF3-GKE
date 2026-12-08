@@ -1,0 +1,13 @@
+PASS  RF01 catálogo lista productos (24 productos)
+PASS  RF02 agregar al carrito 
+PASS  RF03/RF04 orden creada y pagada (flujo e2e) (id 94e3a397-c91a-40c4-8a88-794531784918)
+PASS  Idempotencia: reintento no duplica la orden 
+PASS  Validación: sin Idempotency-Key responde 400 
+PASS  Validación: carrito vacío responde 400 
+PASS  Pago rechazado por monto: responde 402 
+PASS  RF06 worker envió la notificación 
+PASS  RF08 métrica pedidos_creados_total expuesta 
+PASS  Worker responde 500 ante fallo (Pub/Sub reintenta y envía a DLQ) 
+
+Resultado: 10 correctas, 0 fallidas
+ordenes: RECHAZADA|1 PAGADA|1  redis keys: 1
